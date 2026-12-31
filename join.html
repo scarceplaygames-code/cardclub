@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Join my table in Card Club</title>
+<meta property="og:title" content="Join my table in Card Club!">
+<meta property="og:description" content="5 Cards and Donkey with friends, with voice chat.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #2a1c5a; color: #fff; font: 18px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+  main { width: 100%; max-width: 420px; text-align: center; }
+  .suits { font-size: 34px; letter-spacing: 10px; color: #f3d386; }
+  h1 { margin: 8px 0 4px; font-size: 30px; line-height: 1.2; }
+  p { margin: 8px 0; color: #ddd4f5; }
+  .code { margin: 24px 0; padding: 14px; background: #3b2a78; border: 2px solid #f3d386; border-radius: 16px; }
+  .code span { display: block; font-size: 15px; color: #f3d386; }
+  .code strong { font-size: 40px; letter-spacing: 6px; }
+  a.go, button { display: block; width: 100%; margin: 12px 0; padding: 16px; border: 0; border-radius: 14px; font: 700 20px system-ui, "Segoe UI", Roboto, sans-serif; text-decoration: none; cursor: pointer; }
+  a.go { background: #2f9e4f; color: #fff; }
+  button { background: #4a3a86; color: #fff; font-size: 17px; }
+  small { display: block; margin-top: 20px; color: #b9aede; }
+  small a { color: #f3d386; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="suits">&spades;&hearts;&clubs;&diams;</div>
+  <h1 id="title">Your friend is waiting!</h1>
+  <p id="text">Join their table in Card Club.</p>
+  <div class="code" id="box" hidden><span>TABLE CODE</span><strong id="code"></strong></div>
+  <a class="go" id="open" href="https://play.google.com/store/apps/details?id=com.scarce.cardclub">OPEN CARD CLUB</a>
+  <button id="copy" hidden>COPY THE CODE</button>
+  <p id="new"><b>New here?</b> Get the game from Google Play first, then tap the link again.</p>
+  <small>Card Club is an Android game by ScarcePlaygames.<br><a href="privacy-policy.html">Privacy policy</a></small>
+</main>
+<script>
+  var store = 'https://play.google.com/store/apps/details?id=com.scarce.cardclub';
+  var code = (new URLSearchParams(location.search).get('code') || '').toUpperCase();
+  var by = function (id) { return document.getElementById(id); };
+  if (/^[A-Z0-9]{6}$/.test(code)) {
+    by('code').textContent = code;
+    by('box').hidden = by('copy').hidden = false;
+    if (/Android/i.test(navigator.userAgent))
+      by('open').href = 'intent://join?code=' + code + '#Intent;scheme=cardclub;package=com.scarce.cardclub;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+    else {
+      by('open').textContent = 'SEE CARD CLUB';
+      by('new').textContent = 'Open this link on an Android phone to join.';
+    }
+    by('copy').onclick = function () {
+      navigator.clipboard.writeText(code).then(function () { by('copy').textContent = 'COPIED!'; });
+    };
+  } else {
+    by('title').textContent = 'Card Club';
+    by('text').textContent = 'This invite has no table code. Ask your friend to send it again.';
+  }
+</script>
+</body>
+</html>
